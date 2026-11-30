@@ -21,7 +21,7 @@ YouTube search ──► Audio download ──► Transcription ──► Sentim
 |---|---|
 | [`01_data_collection_and_labelling.ipynb`](notebooks/01_data_collection_and_labelling.ipynb) | Searches YouTube for podcast episodes, downloads 10 as MP3, transcribes them with speaker labels, scores each utterance with VADER and combines everything into one dataset. |
 | [`02_model_training.ipynb`](notebooks/02_model_training.ipynb) | Cleans the text (lowercasing, stop-word removal, lemmatisation), labels sentiment with TextBlob polarity, vectorises the text and trains and evaluates four models. |
-| [`03_podcast_sentiment_demo.ipynb`](notebooks/03_podcast_sentiment_demo.ipynb) | Takes an uploaded audio or video file, transcribes it with Whisper, splits it into two speakers and reports the sentiment of each speaker and of the whole conversation. |
+| [`03_podcast_sentiment_demo.ipynb`](notebooks/03_podcast_sentiment_demo.ipynb) | Takes an uploaded audio or video file, transcribes it with Whisper, splits it into two speakers and uses the trained Logistic Regression model to report the sentiment of each speaker and of the whole conversation. |
 
 ---
 
@@ -58,7 +58,7 @@ Intermediate outputs from each stage are included in [`data/`](data):
 | `03_preprocessed.zip` | Cleaned, per-episode sentiment files |
 | `04_combined_dataset.zip` | `combined_sentiments.csv`, the final dataset used for training |
 
-To skip data collection, unzip `04_combined_dataset.zip` and start from notebook 02.
+To skip data collection, unzip `04_combined_dataset.zip` and start from notebook 02. Notebook 02 saves the vectoriser, label encoder and models, and notebook 03 loads them to run the demo.
 
 ---
 
@@ -93,4 +93,4 @@ Python · pandas · NLTK (VADER) · TextBlob · scikit-learn · TensorFlow/Keras
 
 - **The labels are automatic, not human-annotated.** TextBlob polarity produced them, so the models are learning to approximate TextBlob. A manually labelled sample would give a truer measure of accuracy.
 - **Speaker separation in the demo is basic.** It alternates between segments rather than recognising voices. Using real speaker diarisation (for example, pyannote) would make the per-speaker results meaningful.
-- Possible next steps: fine-tune a transformer model, keep the vectoriser consistent between training and inference, and package the demo as a small web app.
+- Possible next steps: fine-tune a transformer model, and package the demo as a small web app.
